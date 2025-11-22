@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}ورود{% endblock %}
+{% block content %}
+<div class="box">
+  <h2>ورود</h2>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post">
+    <div>
+      <label>ایمیل:</label><br>
+      <input type="email" name="email" required>
+    </div>
+    <div>
+      <label>رمز عبور:</label><br>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit">ورود</button>
+  </form>
+
+  <p>حساب نداری؟ <a href="{{ url_for('register') }}">ثبت‌نام</a></p>
+</div>
+{% endblock %}

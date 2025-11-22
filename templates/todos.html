@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}لیست کارها{% endblock %}
+{% block content %}
+<div class="box">
+  <h2>لیست کارها</h2>
+  <p>سلام <strong>{{ email }}</strong> | <a href="{{ url_for('logout') }}">خروج</a></p>
+
+  <form method="post" action="{{ url_for('add_todo') }}">
+    <label>کار جدید:</label><br>
+    <input type="text" name="title" required>
+    <button type="submit">افزودن</button>
+  </form>
+
+  <hr>
+
+  <h3>کارها</h3>
+  {% if not todos %}
+    <p>هنوز کاری ثبت نکرده‌ای.</p>
+  {% else %}
+    <ul>
+      {% for todo in todos %}
+        <li>
+          <form method="post"
+                action="{{ url_for('done_todo', todo_id=todo['id']) }}"
+                style="display:inline;">
+            {% if not todo['done'] %}
+              <button type="submit">✔</button>
+            {% else %}
+              <span>✔</span>
+            {% endif %}
+          </form>
+          <span class="{{ 'todo-done' if todo['done'] else '' }}">
+            {{ todo['title'] }}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

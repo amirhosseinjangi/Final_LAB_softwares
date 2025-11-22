@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}ToDo App{% endblock %}</title>
+    <style>
+      body {font-family: sans-serif; max-width: 600px; margin: 30px auto;}
+      .box {border: 1px solid #ccc; padding: 20px; border-radius: 8px;}
+      input, button {padding: 6px 10px; margin: 4px 0;}
+      .error {color: red; margin-bottom: 10px;}
+      .todo-done {text-decoration: line-through; color: gray;}
+      a {text-decoration: none;}
+    </style>
+  </head>
+  <body>
+    {% block content %}{% endblock %}
+  </body>
+</html>
